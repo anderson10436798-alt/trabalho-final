@@ -30,25 +30,33 @@ const portalData = {
             conteudo: "Inserido no Vale do Mucuri, o município combina relevo com formações graníticas, vales e a presença do Rio Mucuri."
         }
     ],
-    atrativos: [
+ 
+       atrativos: [
         {
             nome: "Rio Mucuri e Pedras Monumentais",
             tipo: "NATUREZA",
             descricao: "Imponentes formações rochosas de granito e trechos do Rio Mucuri que marcam a paisagem regional.",
-            localizacao: "Zona Rural / Entorno Urbano"
+            localizacao: "Zona Rural / Entorno Urbano",
+            imagem: "img/rio-mucuri.jpg",
+            alt: "Trecho do Rio Mucuri e formações rochosas na região de Carlos Chagas - MG"
         },
         {
             nome: "Memória da Estrada de Ferro Bahia e Minas",
             tipo: "PATRIMÔNIO",
             descricao: "História ferroviária que impulsionou o crescimento urbano, o comércio e o transporte na região.",
-            localizacao: "Centro"
+            localizacao: "Centro",
+            imagem: "img/ferrovia-bahia-minas.jpg",
+            alt: "Memória ferroviária da Estrada de Ferro Bahia e Minas em Carlos Chagas - MG"
         },
         {
             nome: "Causos e Mistérios do Vale",
             tipo: "CULTURA & MISTÉRIOS",
             descricao: "Histórias de tropeiros, causos antigos e narrativas populares transmitidas entre gerações em Carlos Chagas.",
-            localizacao: "Região do Vale do Mucuri"
+            localizacao: "Região do Vale do Mucuri",
+            imagem: "img/causos-vale.jpg",
+            alt: "Paisagem do Vale do Mucuri associada aos causos e tradições locais"
         }
+    ],
     ],
     perguntas: [
         {
