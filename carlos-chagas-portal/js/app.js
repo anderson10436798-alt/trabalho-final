@@ -1,4 +1,4 @@
-// 1. Menu Responsivo
+// 1. Menu Responsivo (igual em todas as 5 páginas)
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -8,7 +8,7 @@ if (menuToggle && navLinks) {
     });
 }
 
-// 2. Dados Estáticos de Carlos Chagas - MG
+// 2. Dados Estáticos de Carlos Chagas - MG (100% sem banco de dados)
 const portalData = {
     infos: [
         {
@@ -30,8 +30,7 @@ const portalData = {
             conteudo: "Inserido no Vale do Mucuri, o município combina relevo com formações graníticas, vales e a presença do Rio Mucuri."
         }
     ],
- 
-       atrativos: [
+    atrativos: [
         {
             nome: "Rio Mucuri e Pedras Monumentais",
             tipo: "NATUREZA",
@@ -56,7 +55,6 @@ const portalData = {
             imagem: "img/causos-vale.jpg",
             alt: "Paisagem do Vale do Mucuri associada aos causos e tradições locais"
         }
-    ],
     ],
     perguntas: [
         {
@@ -98,7 +96,7 @@ const portalData = {
     ]
 };
 
-// 3. Renderização nas Páginas
+// 3. Renderização dos Destaques (index.html)
 function renderizarInfos() {
     const infosGrid = document.getElementById("infos-grid");
     if (!infosGrid) return;
@@ -113,20 +111,27 @@ function renderizarInfos() {
     `).join("");
 }
 
+// 4. Renderização dos Atrativos com Imagem (cultura.html)
 function renderizarAtrativos() {
     const atrativosGrid = document.getElementById("atrativos-grid");
     if (!atrativosGrid) return;
 
     atrativosGrid.innerHTML = portalData.atrativos.map(item => `
-        <article class="card">
-            <span class="card-tag">${item.tipo}</span>
-            <h3>${item.nome}</h3>
-            <p>${item.descricao}</p>
-            <small class="location">📍 ${item.localizacao}</small>
+        <article class="card card-with-media">
+            <figure class="card-media">
+                <img src="${item.imagem}" alt="${item.alt}" loading="lazy">
+            </figure>
+            <div class="card-body">
+                <span class="card-tag">${item.tipo}</span>
+                <h3>${item.nome}</h3>
+                <p>${item.descricao}</p>
+                <small class="location">📍 ${item.localizacao}</small>
+            </div>
         </article>
     `).join("");
 }
 
+// 5. Lógica do Quiz Interativo (quiz.html)
 function iniciarQuiz() {
     const quizBox = document.getElementById("quiz-box");
     if (!quizBox) return;
@@ -208,6 +213,7 @@ function iniciarQuiz() {
     mostrarPergunta();
 }
 
+// Executa apenas o que existir na página aberta
 renderizarInfos();
 renderizarAtrativos();
 iniciarQuiz();
